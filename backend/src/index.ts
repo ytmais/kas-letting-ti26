@@ -840,7 +840,7 @@ app.post('/api/payments', requireUser, uploadBukti.single('bukti'), async (req: 
         nim,
         nominal: Math.round(nominal),
         kelipatan,
-        keterangan: keterangan || `Kas ${kelipatan}x Bayar`,
+        keterangan: keterangan || `Kas Letting TI '26 (${kelipatan} Bulan)`,
         buktiUrl,
         status: 'pending' as const,
         userEmail: user.email,

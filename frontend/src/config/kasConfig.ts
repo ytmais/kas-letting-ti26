@@ -16,7 +16,7 @@ export const kasConfig = {
     'Kas Letting Mahasiswa Teknologi Informasi 2026 — Universitas Islam Negeri Ar-Raniry Banda Aceh',
   singkatanLogo: "TI '26",
   kampus: 'UIN Ar-Raniry Banda Aceh',
-  tarifDasarDefault: 10000,
+  tarifDasarDefault: 15000,
   qrisImagePath: '/qris26.png',
   adminRoute: '/ruang-bendahara-ti26',
   bendaharaNama: 'Muhammad Arifin Ilham Siregar',

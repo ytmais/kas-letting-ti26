@@ -15,7 +15,7 @@ export const NOTA_DIR = path.join(UPLOADS_DIR, 'nota');
 
 const DEFAULT_DB: DatabaseSchema = {
   settings: {
-    tarifDasar: 10000,
+    tarifDasar: 15000,
     namaAngkatan: 'Teknologi Informasi 2026 — UIN Ar-Raniry Banda Aceh',
   },
   users: [],

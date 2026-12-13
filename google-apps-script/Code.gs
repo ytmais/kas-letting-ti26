@@ -14,7 +14,7 @@
  *    - Who has access: Anyone
  */
 
-var DEFAULT_TARIF_DASAR = 10000;
+var DEFAULT_TARIF_DASAR = 15000;
 var DEFAULT_NAMA_ANGKATAN = 'Teknologi Informasi 2026 — UIN Ar-Raniry Banda Aceh';
 var DRIVE_FOLDER_NAME = 'Kas TI 26 - Bukti & Nota';
 var TOKEN_TTL_MS = 1000 * 60 * 60 * 2; // 2 jam
@@ -1209,7 +1209,7 @@ function doPost(e) {
       var nim = String(p.nim || '').trim();
       var nominal = Math.round(Number(p.nominal) || 0);
       var kelipatan = Math.max(1, Math.min(100, Math.round(Number(p.kelipatan) || 1)));
-      var keterangan = sanitizeText_(p.keterangan, 160) || 'Kas ' + kelipatan + 'x Bayar';
+      var keterangan = sanitizeText_(p.keterangan, 160) || "Kas Letting TI '26 (" + kelipatan + ' Bulan)';
       var id = p.id ? String(p.id) : 'pay_' + Utilities.getUuid().slice(0, 12);
       var createdAt = p.createdAt || new Date().toISOString();
       var status = p.status || 'pending';

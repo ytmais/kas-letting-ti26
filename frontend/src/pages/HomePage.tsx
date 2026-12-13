@@ -324,13 +324,13 @@ export function HomePage() {
           <p className="font-numeric mt-4 text-2xl font-extrabold tracking-tight text-[#0F172A]">
             {loading ? '...' : formatRupiah(tarif)}
             <span className="ml-1.5 font-sans text-xs font-medium text-[#64748B]">
-              / pertemuan
+              / bulan
             </span>
           </p>
           <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
             <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#10B981]">
               <span className="h-2 w-2 rounded-full bg-[#10B981]" />
-              Siklus Mingguan Aktif
+              Siklus Bulanan Aktif
             </span>
             <span className="font-mono text-[10px] font-bold text-[#2563EB]">Bisa Rapel</span>
           </div>
@@ -463,7 +463,7 @@ export function HomePage() {
                 Masuk Akun &amp; Scan QRIS
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
-                Masuk atau daftar akun mahasiswa di halaman Bayar Kas, pilih jumlah minggu (atau
+                Masuk atau daftar akun mahasiswa di halaman Bayar Kas, pilih jumlah bulan (atau
                 rapel sekaligus), lalu scan QRIS resmi TI &apos;26.
               </p>
             </div>

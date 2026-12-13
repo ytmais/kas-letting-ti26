@@ -37,9 +37,10 @@ import { formatRupiah } from '../utils/format';
 import { isValidNim, sanitizeInputText } from '../utils/sanitize';
 
 const PRESET_OPTIONS = [
-  { kelipatan: 1, label: '1x Bayar', ket: 'Kas 1x Bayar (1 Minggu)' },
-  { kelipatan: 2, label: '2x Bayar', ket: 'Kas 2x Bayar (2 Minggu)' },
-  { kelipatan: 4, label: '4x Bayar / 1 Bulan', ket: 'Kas 4x Bayar (1 Bulan)' },
+  { kelipatan: 1, label: '1 Bulan', ket: "Kas Letting TI '26 (1 Bulan)" },
+  { kelipatan: 2, label: '2 Bulan', ket: "Kas Letting TI '26 (2 Bulan)" },
+  { kelipatan: 3, label: '3 Bulan', ket: "Kas Letting TI '26 (3 Bulan)" },
+  { kelipatan: 6, label: '6 Bulan (1 Semester)', ket: "Kas Letting TI '26 (6 Bulan)" },
 ];
 
 const SUBMIT_COOLDOWN_SEC = 15;
@@ -69,7 +70,7 @@ export function BayarPage() {
 
   const [isCustom, setIsCustom] = useState(false);
   const [kelipatan, setKelipatan] = useState(1);
-  const [customInput, setCustomInput] = useState('3');
+  const [customInput, setCustomInput] = useState('4');
 
   const [nama, setNama] = useState('');
   const [nim, setNim] = useState('');
@@ -159,7 +160,7 @@ export function BayarPage() {
     setIsCustom(true);
     const val = Math.max(1, Math.min(100, Number.parseInt(customInput, 10) || 1));
     if (!ketManuallyEdited) {
-      setKeterangan(`Kas ${val}x Bayar (${val} Minggu)`);
+      setKeterangan(`Kas Letting TI '26 (${val} Bulan)`);
     }
   };
 
@@ -168,7 +169,7 @@ export function BayarPage() {
     setCustomInput(clean);
     const parsed = Math.max(1, Math.min(100, Number.parseInt(clean, 10) || 1));
     if (!ketManuallyEdited) {
-      setKeterangan(`Kas ${parsed}x Bayar (${parsed} Minggu)`);
+      setKeterangan(`Kas Letting TI '26 (${parsed} Bulan)`);
     }
   };
 
@@ -327,7 +328,7 @@ export function BayarPage() {
         nim: cleanNim,
         nominal: totalNominal,
         kelipatan: activeKelipatan,
-        keterangan: cleanKet || `Kas ${activeKelipatan}x Bayar`,
+        keterangan: cleanKet || `Kas Letting TI '26 (${activeKelipatan} Bulan)`,
         sessionId,
         hpField,
         compressed,
@@ -391,7 +392,7 @@ export function BayarPage() {
             Bayar Kas Letting TI &apos;26
           </h1>
           <p className="mt-1 text-sm text-[#64748B]">
-            Scan QRIS resmi TI &apos;26, pilih kelipatan minggu, lalu unggah bukti transfer Anda.
+            Scan QRIS resmi TI &apos;26, pilih periode bulan, lalu unggah bukti transfer Anda.
           </p>
         </div>
 
@@ -400,7 +401,7 @@ export function BayarPage() {
             Tarif Dasar
           </span>
           <span className="font-numeric text-sm font-extrabold text-[#2563EB]">
-            {formatRupiah(tarifDasar)}/mgg
+            {formatRupiah(tarifDasar)} / bulan
           </span>
         </div>
       </div>
@@ -514,10 +515,10 @@ export function BayarPage() {
                 <div className="mt-6 border-t border-dashed border-[#CBD5E1] pt-5">
                   <div className="flex items-center justify-between">
                     <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
-                      Pilih Kelipatan Bayar
+                      Pilih Periode Bayar
                     </label>
                     <span className="font-mono text-[11px] font-semibold text-[#2563EB]">
-                      {activeKelipatan}x minggu
+                      {activeKelipatan} Bulan
                     </span>
                   </div>
 
@@ -553,14 +554,14 @@ export function BayarPage() {
                     <button
                       type="button"
                       onClick={selectCustom}
-                      className={`relative rounded-xl border px-3 py-2.5 text-left transition-all duration-150 ${
+                      className={`relative col-span-2 rounded-xl border px-3 py-2.5 text-left transition-all duration-150 ${
                         isCustom
                           ? 'border-[#06B6D4] bg-[#ECFEFF] text-[#0E7490] shadow-sm ring-2 ring-[#06B6D4]/20'
                           : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold">Custom</span>
+                        <span className="text-xs font-bold">Custom Bulan</span>
                         {isCustom && (
                           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#06B6D4] text-white">
                             <Check className="h-2.5 w-2.5" />
@@ -568,7 +569,7 @@ export function BayarPage() {
                         )}
                       </div>
                       <div className="mt-0.5 text-[11px] font-medium opacity-80">
-                        Atur minggu sendiri
+                        Atur jumlah bulan sendiri
                       </div>
                     </button>
                   </div>
@@ -577,13 +578,13 @@ export function BayarPage() {
                     <div className="mt-3 rounded-xl border border-[#06B6D4]/40 bg-[#ECFEFF]/60 p-3">
                       <label
                         className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0F172A]"
-                        htmlFor="custom-minggu"
+                        htmlFor="custom-bulan"
                       >
-                        Jumlah minggu yang dibayar
+                        Jumlah bulan yang dibayar
                       </label>
                       <div className="mt-1.5 flex items-center gap-2">
                         <input
-                          id="custom-minggu"
+                          id="custom-bulan"
                           type="number"
                           min={1}
                           max={100}
@@ -809,7 +810,7 @@ export function BayarPage() {
                         setKetManuallyEdited(true);
                         setKeterangan(e.target.value);
                       }}
-                      placeholder="Contoh: Kas 2x Bayar (Minggu 1 & 2)"
+                      placeholder="Contoh: Kas Letting TI '26 (1 Bulan)"
                       className="tech-input mt-1.5 w-full px-3.5 py-2.5 text-sm"
                     />
                   </div>
@@ -904,7 +905,7 @@ export function BayarPage() {
                 <div className="mt-6 flex flex-col gap-3 border-t border-dashed border-[#CBD5E1] pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-                      Nominal Tercatat ({activeKelipatan}x)
+                      Nominal Tercatat ({activeKelipatan} Bulan)
                     </span>
                     <span className="font-numeric text-lg font-extrabold text-[#2563EB]">
                       {formatRupiah(totalNominal)}

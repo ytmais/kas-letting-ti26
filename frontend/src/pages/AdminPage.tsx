@@ -494,7 +494,7 @@ export function AdminPage() {
               {summary ? formatRupiah(summary.sisaSaldo) : '...'}
             </p>
             <p className="mt-1 text-xs text-slate-400">
-              Tarif aktif: {summary ? formatRupiah(summary.tarifDasar) : '...'}
+              Tarif aktif: {summary ? `${formatRupiah(summary.tarifDasar)} / bulan` : '...'}
             </p>
           </div>
 
@@ -1055,13 +1055,13 @@ export function AdminPage() {
                       Pengaturan Cepat Kas
                     </h3>
                     <p className="mt-0.5 text-xs text-[#64748B]">
-                      Atur nominal tarif dasar iuran per minggu yang tampil di kalkulator bayar.
+                      Atur nominal tarif dasar iuran per bulan yang tampil di kalkulator bayar.
                     </p>
 
                     <form onSubmit={handleUpdateTarif} className="mt-4 space-y-3">
                       <div>
                         <label className="block text-xs font-semibold text-[#0F172A]">
-                          Tarif Kas Dasar (Rp / minggu)
+                          Tarif Kas Dasar (Rp / bulan)
                         </label>
                         <div className="mt-1 flex gap-2">
                           <input
